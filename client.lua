@@ -9,7 +9,7 @@ local function DebugPrint(message)
     end
 end
 
-print('[PC-PEDMENU] Client script loaded')
+print('[pulsar-PEDMENU] Client script loaded')
 
 -- Filter peds based on search text
 local function FilterPeds()
@@ -49,7 +49,7 @@ end
 
 -- Open main menu
 local function OpenPedMenu()
-    DebugPrint('[PC-PEDMENU DEBUG] Opening menu')
+    DebugPrint('Opening menu')
     local filteredPeds = FilterPeds()
     local totalPages = math.ceil(#filteredPeds / pedsPerPage)
     currentPage = math.min(currentPage, math.max(1, totalPages))
@@ -67,14 +67,14 @@ local function OpenPedMenu()
             header = "🔍 Search",
             txt = searchText ~= "" and "Search: " .. searchText or "Click to search",
             params = {
-                event = "pc-pedmenu:client:search"
+                event = "pulsar-pedmenu:client:search"
             }
         },
         {
             header = "🔄 Reset Ped",
             txt = "Return to your default appearance",
             params = {
-                event = "pc-pedmenu:client:resetped"
+                event = "pulsar-pedmenu:client:resetped"
             }
         }
     }
@@ -86,7 +86,7 @@ local function OpenPedMenu()
             header = ped,
             txt = "Click to apply this ped",
             params = {
-                event = "pc-pedmenu:client:changeped",
+                event = "pulsar-pedmenu:client:changeped",
                 args = {
                     ped = ped
                 }
@@ -100,7 +100,7 @@ local function OpenPedMenu()
             header = "⬅️ Previous Page",
             txt = "Page " .. (currentPage - 1),
             params = {
-                event = "pc-pedmenu:client:previouspage"
+                event = "pulsar-pedmenu:client:previouspage"
             }
         })
     end
@@ -110,7 +110,7 @@ local function OpenPedMenu()
             header = "➡️ Next Page",
             txt = "Page " .. (currentPage + 1),
             params = {
-                event = "pc-pedmenu:client:nextpage"
+                event = "pulsar-pedmenu:client:nextpage"
             }
         })
     end
@@ -126,22 +126,22 @@ local function OpenPedMenu()
 end
 
 -- Events
-RegisterNetEvent('pc-pedmenu:client:open', function()
-    DebugPrint('[PC-PEDMENU DEBUG] Event client:open received')
+RegisterNetEvent('pulsar-pedmenu:client:open', function()
+    DebugPrint('Event client:open received')
     OpenPedMenu()
 end)
 
-RegisterNetEvent('pc-pedmenu:client:changeped', function(data)
+RegisterNetEvent('pulsar-pedmenu:client:changeped', function(data)
     ChangePed(data.ped)
     OpenPedMenu()
 end)
 
-RegisterNetEvent('pc-pedmenu:client:resetped', function()
+RegisterNetEvent('pulsar-pedmenu:client:resetped', function()
     ResetPed()
     OpenPedMenu()
 end)
 
-RegisterNetEvent('pc-pedmenu:client:search', function()
+RegisterNetEvent('pulsar-pedmenu:client:search', function()
     local input = exports['qb-input']:ShowInput({
         header = "Search a Ped",
         submitText = "Search",
@@ -162,21 +162,21 @@ RegisterNetEvent('pc-pedmenu:client:search', function()
     end
 end)
 
-RegisterNetEvent('pc-pedmenu:client:nextpage', function()
+RegisterNetEvent('pulsar-pedmenu:client:nextpage', function()
     currentPage = currentPage + 1
     OpenPedMenu()
 end)
 
-RegisterNetEvent('pc-pedmenu:client:previouspage', function()
+RegisterNetEvent('pulsar-pedmenu:client:previouspage', function()
     currentPage = currentPage - 1
     OpenPedMenu()
 end)
 
 -- Command to open menu (with server-side admin check)
 RegisterCommand(Config.CommandName, function()
-    DebugPrint('[PC-PEDMENU DEBUG] Command /' .. Config.CommandName .. ' executed')
-    DebugPrint('[PC-PEDMENU DEBUG] Sending event to server')
-    TriggerServerEvent('pc-pedmenu:server:checkPermission')
+    DebugPrint('Command /' .. Config.CommandName .. ' executed')
+    DebugPrint('Sending event to server')
+    TriggerServerEvent('pulsar-pedmenu:server:checkPermission')
 end, false)
 
 -- Optional keybind

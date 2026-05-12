@@ -1,4 +1,4 @@
-# PRoject Chronos Script
+# Pulsar Script
 
 Admin ped menu for QBCore
 
@@ -17,8 +17,8 @@ Admin ped menu for QBCore
 
 ## 🔧 Installation
 
-1. Place the `pc-pedmenu` folder in `/resources/`
-2. Add `ensure pc-pedmenu` to your `server.cfg`
+1. Place the `pulsar-pedmenu` folder in `/resources/`
+2. Add `ensure pulsar-pedmenu` to your `server.cfg`
 3. Restart your server
 
 ## 🎮 Usage
@@ -36,7 +36,7 @@ Config.AdminGroups = {'god', 'admin', 'mod'}
 
 Add this in your server,cfg : 
 ```lua
-# pc-pedmenu
+# pulsar-pedmenu
 add_ace group.admin command.pedmenu allow
 add_ace group.mod command.pedmenu allow
 add_ace group.god command.pedmenu allow

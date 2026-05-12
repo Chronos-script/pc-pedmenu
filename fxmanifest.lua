@@ -1,7 +1,7 @@
 fx_version 'cerulean'
 game 'gta5'
 
-author 'Flitcher'
+author 'Pulsar'
 description 'Ped menu for admin'
 version '1.0.0'
 
